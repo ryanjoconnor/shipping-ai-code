@@ -2,6 +2,8 @@
 
 The cover names the four stages (plan, track, build, check) and the rule that holds each. The line
 shows one piece of work from the plan to the live site, with the two reviews that are never the builder.
+The tracker is an invented one, for an imaginary app that fitness studios use to sell classes: the
+shape of a real tracker, with none of its contents.
 """
 import pathlib
 import sys
@@ -160,7 +162,93 @@ def lit(nodes, cols, cw, ch, r1, r2, reviewers):
     return "\n".join(out)
 
 
+# The invented tracker: status, id, feature, level, where it stands (at most two lines).
+ROWS = [
+    ("NEEDS RYAN", "PAY-004", "Refunds by the studio", "sensitive",
+     ["Built and tested with sandbox payments. Waiting", "on me: can a studio refund after class starts?"]),
+    ("IN PROGRESS", "BOOK-007", "Waiting list", "shared",
+     ["A member can join the list. Not proven yet: the", "offer that goes out when a spot opens."]),
+    ("BUILT", "BOOK-003", "Cancel a booking", "shared",
+     ["Live. A member can cancel up to two hours before", "class. Not proven yet on a phone. #418"]),
+    ("DONE", "PAY-001", "Buy a class pack", "sensitive",
+     ["Live and proven: paid with Stripe's test card", "and read back from Stripe. #402"]),
+    ("DONE", "SIGN-002", "Sign in with an email code", "small",
+     ["Live and proven. A member signs in without a", "password, on a phone and a laptop. #391"]),
+    ("NOT STARTED", "MSG-003", "Reminder the night before", "small", ["Next for the Messages owner."]),
+    ("NOT STARTED", "ADMIN-005", "A studio's own price list", "shared", ["Waits on PAY-004."]),
+]
+CHIP = {"NEEDS RYAN": RED, "IN PROGRESS": LILAC, "BUILT": NAVY, "DONE": FOREST, "NOT STARTED": None}
+
+
+def tracker(theme):
+    """An invented tracker's Features tab: one row per piece, status first, in plain words."""
+    t = THEMES[theme]
+    W, H = 1200, 960
+    panel = PAPER if theme == "light" else "#161616"
+    sheet = t["panel"] if theme == "light" else "#1f1f1e"
+    b = [f"<rect width='{W}' height='{H}' rx='24' fill='{panel}'/>",
+         f"<rect x='.5' y='.5' width='{W-1}' height='{H-1}' rx='24' fill='none' stroke='{t['ink']}' stroke-opacity='.08'/>"]
+    b.append(text(64, 76, "AN INVENTED EXAMPLE", size=15, weight=700, fill=RED, ls=2.4))
+    b.append(text(62, 128, "One row per piece. Status first, in plain words.", size=38, weight=600, fill=t["ink"], ls=-1))
+    b.append(text(64, 166, "The tracker for an imaginary app that fitness studios use to sell classes.", size=17, weight=500, fill=t["muted"]))
+    x0, y0, w = 48, 200, W - 96
+    head, rh, tabs = 46, 76, 52
+    h = head + rh * len(ROWS) + tabs
+    b.append(f"<rect x='{x0}' y='{y0}' width='{w}' height='{h}' rx='14' fill='{sheet}' stroke='{t['ink']}' stroke-opacity='.10'/>")
+    cols = {"status": x0 + 20, "id": x0 + 168, "feature": x0 + 282, "level": x0 + 540, "where": x0 + 650}
+    for key, label in (("status", "STATUS"), ("id", "ID"), ("feature", "FEATURE"), ("level", "LEVEL"), ("where", "WHERE IT STANDS")):
+        b.append(text(cols[key], y0 + 29, label, size=12.5, weight=700, fill=t["muted"], ls=1.6))
+    b.append(f"<line x1='{x0}' y1='{y0 + head}' x2='{x0 + w}' y2='{y0 + head}' stroke='{t['ink']}' stroke-opacity='.14'/>")
+    for i, (status, rid, feat, level, where) in enumerate(ROWS):
+        top = y0 + head + i * rh
+        mid = top + rh / 2
+        if i:
+            b.append(f"<line x1='{x0}' y1='{top}' x2='{x0 + w}' y2='{top}' stroke='{t['ink']}' stroke-opacity='.07'/>")
+        fill = CHIP[status]
+        cw = 124
+        if fill:
+            b.append(f"<rect x='{cols['status']}' y='{mid - 15}' width='{cw}' height='30' rx='15' fill='{fill}'/>")
+            b.append(text(cols["status"] + cw / 2, mid + 4.5, status, size=12, weight=700, fill=PAPER, ls=1.2, anchor="middle"))
+        else:
+            b.append(f"<rect x='{cols['status'] + .5}' y='{mid - 14.5}' width='{cw - 1}' height='29' rx='14.5' fill='none' stroke='{t['ink']}' stroke-opacity='.28'/>")
+            b.append(text(cols["status"] + cw / 2, mid + 4.5, status, size=12, weight=700, fill=t["muted"], ls=1.2, anchor="middle"))
+        b.append(text(cols["id"], mid + 5.5, rid, size=15.5, weight=600, fill=t["soft"], ls=.4))
+        b.append(text(cols["feature"], mid + 6, feat, size=17, weight=600, fill=t["ink"]))
+        b.append(text(cols["level"], mid + 5.5, level, size=15, weight=600, fill=RED if level == "sensitive" else t["soft"]))
+        if len(where) == 2:
+            b.append(lines(cols["where"], mid - 6, where, size=16, lh=23, weight=500, fill=t["soft"]))
+        else:
+            b.append(text(cols["where"], mid + 5.5, where[0], size=16, weight=500, fill=t["soft"]))
+    # the sheet's tabs, Features open
+    ty = y0 + head + rh * len(ROWS)
+    b.append(f"<line x1='{x0}' y1='{ty}' x2='{x0 + w}' y2='{ty}' stroke='{t['ink']}' stroke-opacity='.14'/>")
+    tx = x0 + 20
+    for j, name in enumerate(("Features", "Decisions", "Progress")):
+        tw = 22 + len(name) * 9.2
+        if j == 0:
+            b.append(f"<rect x='{tx}' y='{ty + 10}' width='{tw}' height='32' rx='8' fill='{RED}' fill-opacity='.12'/>")
+        b.append(text(tx + 11, ty + 31.5, name, size=15, weight=700 if j == 0 else 500, fill=RED if j == 0 else t["muted"]))
+        tx += tw + 14
+    b.append(lines(64, H - 62, ["Every change to the product names its row in its description, \u201cTracker feature: Waiting list (BOOK-007)\u201d,",
+                                "and a check fails any change that doesn't. The owner updates its row in the same sitting."],
+                   size=16, lh=24, weight=500, fill=t["muted"]))
+    return svg(W, H, "\n".join(b),
+               title="An invented tracker: one row per piece, status first, in plain words",
+               desc="The Features tab of a tracker for an imaginary app that fitness studios use to sell classes. Columns: "
+                    "status, id, feature, level, where it stands. Needs Ryan, PAY-004, refunds by the studio, sensitive: built "
+                    "and tested with sandbox payments, waiting on me: can a studio refund after class starts. In progress, "
+                    "BOOK-007, waiting list, shared: a member can join the list, not proven yet: the offer when a spot opens. "
+                    "Built, BOOK-003, cancel a booking, shared: live, a member can cancel up to two hours before class, not "
+                    "proven yet on a phone. Done, PAY-001, buy a class pack, sensitive: live and proven, paid with Stripe's "
+                    "test card and read back from Stripe. Done, SIGN-002, sign in with an email code, small: live and proven "
+                    "on a phone and a laptop. Not started, MSG-003, reminder the night before, small: next for the Messages "
+                    "owner. Not started, ADMIN-005, a studio's own price list, shared: waits on PAY-004. Tabs: Features, "
+                    "Decisions, Progress. Every change to the product names its row in its description, and a check fails "
+                    "any change that doesn't. The owner updates its row in the same sitting.")
+
+
 if __name__ == "__main__":
     write(f"{OUT}/hero.svg", hero())
     write_themed(f"{OUT}/line.svg", line)
+    write_themed(f"{OUT}/tracker.svg", tracker)
     print("wrote", OUT)

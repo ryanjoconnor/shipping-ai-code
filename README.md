@@ -1,10 +1,12 @@
 <img src="assets/hero.svg" width="100%" alt="How I Ship: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
 
-I'm not an engineer by training, and agents write nearly all of my code. So the fair question about everything on this GitHub is the one I had to answer first: how do I know any of it works?
+I've spent 15 years in software, most of it on the partnership side, and more recently directing and building product, including at Spotify. I'm not a formally trained engineer. But I've worked inside product and engineering teams long enough to know how the good ones run: what gets planned before anyone builds, how the work is tracked, who signs off, and what has to be true before anything ships.
 
-My answer is that the agents do the typing, and not much else. Before an agent writes a line, the work is planned, broken into pieces and put on a tracker, one line per piece. While it builds, every change traces back to its line. And nothing ships until something other than its builder has checked it.
+So when coding agents got good enough to write real software, I didn't start from scratch. I run them the way those teams run. Agents write nearly all of my code. The planning, the tracking and the checks around them are mine, and they're the answer to the fair question about everything on this GitHub: how do I know any of it works?
 
-Each of those steps rests on an established engineering principle. I learn those principles the way I learn most things now: AI teaches me, then I review what it taught me on my own, against engineering talks, the builders I follow and my own reading, before any of it becomes a rule.
+Before an agent writes a line, the work is planned, broken into pieces and put on a tracker, one line per piece. While it builds, every change traces back to its line. And nothing ships until something other than its builder has checked it.
+
+Where I did have to go deeper was the engineering itself: how code is tested, reviewed and kept consistent, and the names engineers give each practice. There, AI teaches me, then I review what it taught me on my own, against engineering talks, the builders I follow and my own reading, before any of it becomes a rule. [Every principle on this page, by its proper name](docs/principles.md).
 
 > **Published as a write-up.** The code behind this page is private, because it holds customer data. Every example here is described, never linked.
 
@@ -12,7 +14,7 @@ Each of those steps rests on an established engineering principle. I learn those
 
 ## Plan before anything is built
 
-Agents are fast, literal and confident. Give one a vague goal and it will build something, quickly, and it may not be what you needed. So the planning comes first, and it's mine.
+Agents are fast, literal and confident. Give one a vague goal and it will build something, quickly, and it may not be what you needed. So the planning comes first, as it does on any good product team, and it's mine.
 
 - **The plan.** What we're building, who it's for, and every decision with the reasoning behind it, kept in the same place as the code. An agent reads its section of the plan before it starts.
 - **The pieces.** The plan is broken into pieces small enough for one owner, and each piece becomes a row on the tracker.
@@ -21,7 +23,13 @@ Agents are fast, literal and confident. Give one a vague goal and it will build 
 
 ## Track every piece, line by line
 
-The tracker is a shared sheet or page with one row for every piece of work. It does two jobs.
+The tracker is a shared sheet or page with one row for every piece of work. Here's an invented one, for an imaginary app that fitness studios use to sell classes:
+
+<img src="assets/tracker.svg" width="100%" alt="An invented tracker for an imaginary app that fitness studios use to sell classes. One row per piece, status first, in plain words. Columns: status, id, feature, level, where it stands. Needs Ryan, PAY-004, refunds by the studio, sensitive: built and tested with sandbox payments, waiting on me: can a studio refund after class starts. In progress, BOOK-007, waiting list, shared: a member can join the list, not proven yet: the offer when a spot opens. Built, BOOK-003, cancel a booking, shared: live, a member can cancel up to two hours before class, not proven yet on a phone. Done, PAY-001, buy a class pack, sensitive: live and proven with Stripe's test card. Done, SIGN-002, sign in with an email code, small: live and proven. Not started, MSG-003, reminder the night before, small. Not started, ADMIN-005, a studio's own price list, shared: waits on PAY-004. Tabs: Features, Decisions, Progress.">
+
+[The whole example, with its Decisions and Progress tabs, and how a row is written](docs/example-tracker.md).
+
+The tracker does two jobs.
 
 **It keeps people in the loop.** Each row starts with where it stands: not started, in progress, built, done, or waiting on me. Then it says, in plain words, what a person can do now and what isn't proven yet. Anything waiting on me is listed first. I can see what's done, what's moving and what's stuck without asking, and so can anyone else on the project, without opening the code. [Ad Shop](https://github.com/ryanjoconnor/ad-shop) runs on one: every piece of work from brief to launch is a row, with its stage and its next step.
 
