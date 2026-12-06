@@ -1,4 +1,4 @@
-"""How I Ship README graphics: the cover, and the line a piece of work moves along.
+"""How It Ships README graphics: the cover, and the line a piece of work moves along.
 
 The cover names the four stages (plan, track, build, check) and the rule that holds each. The line
 shows one piece of work from the plan to the live site, with the two reviews that are never the builder.
@@ -44,10 +44,10 @@ def hero():
                  f"stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/>")
         b.append(text(split + 22, y + h / 2 + 6, rule, size=17, weight=600, fill=INK))
         b.append("</g>")
-    return agent_hero(card=CARD, eyebrow_fill=p, label="ENGINEERING", name="How I Ship",
+    return agent_hero(card=CARD, eyebrow_fill=p, label="ENGINEERING", name="How It Ships",
                       subtitle=["Planned before it's built.", "Checked before it ships."],
-                      right="\n".join(b), css=css, eyebrow="HOW I BUILD",
-                      title="How I Ship: planned before it's built, checked before it ships.",
+                      right="\n".join(b), css=css, eyebrow="HOW I BUILD", name_size=92,
+                      title="How It Ships: planned before it's built, checked before it ships.",
                       desc="Four stages, each with the rule that holds it. Plan: every decision written down first. "
                            "Track: every change names its tracker row. Build: one owner per piece, start to finish. "
                            "Check: nothing ships on its builder's word.")
