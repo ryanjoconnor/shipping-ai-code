@@ -1,6 +1,6 @@
 # An example tracker
 
-This tracker is invented. It's for an imaginary app that fitness studios use to sell classes, and every row, name and number in it is made up. The shape is the one my real trackers use: what each tab holds, how a row is written, and who writes it. [Where the tracker fits](../README.md#track-every-piece-line-by-line).
+This one is simplified from the tracker for a training platform: people sign in, a company buys seats for its team, and each person earns a certificate when they finish. The pieces are real; the wording is cut down and the IDs are tidied for this page. The shape is the one my trackers use: what each tab holds, how a row is written, and who writes it. [Where the tracker fits](../README.md#track-every-piece-line-by-line).
 
 A tracker lives in a shared sheet or page, so anyone on the project can read it without opening the code. It has three tabs.
 
@@ -10,44 +10,40 @@ One row for every piece of work, small enough for one owner. Anything waiting on
 
 | Status | ID | Feature | Level | Owner | Where it stands |
 |---|---|---|---|---|---|
-| **Needs&nbsp;Ryan** | PAY&#8209;004 | Refunds by the studio | sensitive | Payments | Built and tested with sandbox payments. Waiting on me: can a studio refund after class has started? |
-| **In&nbsp;progress** | BOOK&#8209;007 | Waiting list | shared | Booking | A member can join the list. Not proven yet: the offer that goes out when a spot opens. |
-| **In&nbsp;progress** | ADMIN&#8209;002 | A studio's class schedule | shared | Studio admin | A studio can add a weekly class. Not proven yet: moving one class without moving the rest. |
-| **Built** | BOOK&#8209;003 | Cancel a booking | shared | Booking | Live. A member can cancel up to two hours before class. Not proven yet on a phone. #418 |
-| **Built** | MSG&#8209;001 | Booking confirmation email | small | Messages | Live. A member gets the email within a minute. Not proven yet in Outlook. #415 |
-| **Done** | PAY&#8209;001 | Buy a class pack | sensitive | Payments | Live and proven: paid with Stripe's test card and read back from Stripe. #402 |
-| **Done** | SIGN&#8209;002 | Sign in with an email code | small | Sign-in | Live and proven. A member signs in without a password, on a phone and a laptop. #391 |
-| **Done** | BOOK&#8209;001 | Book a class | shared | Booking | Live and proven. Two members booking the last spot at once: one gets it, the other is told. #388 |
-| **Not&nbsp;started** | MSG&#8209;003 | Reminder the night before | small | Messages | Next for the Messages owner. |
-| **Not&nbsp;started** | ADMIN&#8209;005 | A studio's own price list | shared | Studio admin | Waits on PAY-004. |
-| **Not&nbsp;started** | BOOK&#8209;009 | Book for a friend | shared | Booking | Parked until the waiting list is proven. |
+| **Needs&nbsp;Ryan** | TEAM&#8209;006 | Who counts as at risk | shared | Team pages | Built on the team page. Waiting on me: does at risk mean behind on the work, or never started? |
+| **In&nbsp;progress** | SEAT&#8209;004 | Move to a later cohort | shared | Seats | A person moves to a later cohort in the app. Not proven yet: the sales records following the move. |
+| **Built** | TEAM&#8209;003 | Team dashboard | shared | Team pages | Live. An admin sees who has started and who hasn't. Not proven yet for view-only admins. |
+| **Done** | PAY&#8209;001 | Pay by card | sensitive | Payments | Live and proven: paid with a test card and read back from the payment provider. |
+| **Done** | SIGN&#8209;001 | One sign-in for every program | sensitive | Sign-in | Live and proven. One account reaches every program, on a phone and a laptop. |
+| **Done** | CERT&#8209;001 | Certificate on completion | small | Programs | Live and proven: issued the moment a program says the person has finished. |
+| **Not&nbsp;started** | MSG&#8209;002 | Welcome emails | small | Messages | Waits on my review of every automatic email. |
 
 **How a row is written**
 
 - **The status is the first word.** Needs Ryan, In progress, Built, Done or Not started. Built means it's live with something still to prove; Done means it's live and proven.
-- **Then at most two sentences**, in words someone who has never seen the code can read: what a person can do now, and what isn't proven yet. Then the last change that touched it. A cell that grows into a diary gets cut back the next time the row is written; the history is in the code's own record.
-- **The ID names its area**: SIGN for sign-in, BOOK for booking, PAY for payments, MSG for messages, ADMIN for the studio's own screens. One owner, an agent, builds each area.
-- **The level is set before work starts**, and it decides the checks: notes (wording only), small, shared (touches what other features use) or sensitive (near personal details or money). A sensitive piece adds tests that try to break it and a sandbox payment.
-- **The owner updates its own row in the same sitting** it starts or finishes a piece. Every change to the product names its row in its description, `Tracker feature: Waiting list (BOOK-007)`, and an automatic check fails any change that doesn't.
+- **Then at most two sentences**, in words someone who has never seen the code can read: what a person can do now, and what isn't proven yet. A cell that grows into a diary gets cut back the next time the row is written; the history is in the code's own record.
+- **The ID names its area**: SIGN for sign-in, PAY for payments, SEAT for seats, TEAM for a company's own pages, MSG for messages. One owner, an agent, builds each area.
+- **The level is set before work starts**, and it decides the checks: notes (wording only), small, shared (touches what other features use) or sensitive (near personal details or money). A sensitive piece adds tests that try to break it and a test payment.
+- **The owner updates its own row in the same sitting** it starts or finishes a piece. Every change to the product names its row in its description, `Tracker feature: Team dashboard (TEAM-003)`, and an automatic check fails any change that doesn't.
 
 ## Decisions
 
 One row for every decision I make, written the same day it's made. The plan holds the full reasoning; this tab is the list, so the next agent builds on a decision instead of reopening it.
 
-| # | When | Decision | Why |
-|---|---|---|---|
-| 1 | Week&nbsp;1 | Members sign in with a code by email, never a password | No password to forget, leak or reset |
-| 2 | Week&nbsp;1 | Each studio is paid through its own Stripe account | The money never sits with us |
-| 3 | Week&nbsp;2 | A booking can be cancelled up to two hours before class | What studios already allow, so nothing new to explain |
-| 4 | Week&nbsp;3 | The waiting list offers a spot to one person at a time, for 30 minutes | Fair to the person next in line, and no spot is booked twice |
-| 5 | Open | Can a studio refund after a class has started? | Waiting on me. Holds PAY-004 |
+| # | Decision | Why |
+|---|---|---|
+| 1 | Anyone can sign up; paying is what opens a paid program | Signing up costs nothing, and a seat is granted only by money |
+| 2 | One sign-in for every program, and each program is its own app | A person keeps one account as programs are added |
+| 3 | A cohort move made in the app is followed by the sales records | One place to make the change, so the two never disagree |
+| 4 | Every automatic email is held until I've read it | Nothing reaches a customer before I've seen it |
+| 5 | Open: does at risk mean behind, or never started? | Waiting on me. Holds TEAM-006 |
 
 ## Progress
 
 Written once a day, after the day's releases, by the coordinator: the one agent that hands out the pieces.
 
-- **Went live today:** Cancel a booking (BOOK-003), Booking confirmation email (MSG-001)
-- **Being built:** Waiting list (BOOK-007), A studio's class schedule (ADMIN-002)
-- **Waiting on me:** Refunds by the studio (PAY-004)
-- **Next up:** Reminder the night before (MSG-003), then A studio's own price list (ADMIN-005) once PAY-004 is decided
-- **Bugs:** each one filed as an issue and sorted: fix now, minor, or parked until before launch. Four in five of this week's are already fixed.
+- **Went live today:** Team dashboard (TEAM-003)
+- **Being built:** Move to a later cohort (SEAT-004)
+- **Waiting on me:** Who counts as at risk (TEAM-006)
+- **Next up:** Welcome emails (MSG-002), once I've reviewed the automatic emails
+- **Bugs:** each one filed as an issue and sorted: fix now, minor, or parked until before launch.
