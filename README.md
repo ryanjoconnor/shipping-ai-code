@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="How It Ships: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
+<img src="assets/hero.svg" width="100%" alt="Shipping AI Code: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
 
 I've spent 15 years in software, most of it on the partnership side, and more recently directing and building product, including at Spotify. I'm not a formally trained engineer. But I've worked inside product and engineering teams long enough to know how the good ones run: what gets planned before anyone builds, how the work is tracked, who signs off, and what has to be true before anything ships.
 

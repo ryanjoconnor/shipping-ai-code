@@ -158,7 +158,7 @@ REDUCED_MOTION = ("@media (prefers-reduced-motion: reduce){.anim{animation:none!
 
 
 def agent_hero(*, card, eyebrow_fill, label, name, subtitle, right, css="", title, desc,
-               W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER, eyebrow="AI AGENTS I BUILT"):
+               W=1280, H=600, grain_opacity=0.09, name_size=108, fg=PAPER, eyebrow="AI AGENTS I BUILT", name_lh=None):
     """The site's agent-card anatomy on the left, an agent-specific picture on the right.
 
     `right` is SVG markup drawn in the right-hand half (x from 648). `fg` is the card's
@@ -166,16 +166,17 @@ def agent_hero(*, card, eyebrow_fill, label, name, subtitle, right, css="", titl
     list of two lines is set smaller, with the subtitle moved down to make room.
     The left-hand text is centred top to bottom, level with the picture beside it."""
     p = fg
+    lh = name_lh or round(name_size * 0.94)    # a line with descenders (g, p) needs more
     if isinstance(name, list):
         name_y = 226
-        sub_y = name_y + round(name_size * 0.94) * (len(name) - 1) + 58
+        sub_y = name_y + lh * (len(name) - 1) + 58
     else:
         name_y, sub_y = 254, 318
     top = 78 - 12                                  # cap height of the eyebrow
     bottom = sub_y + 45 * (len(subtitle) - 1) + 9  # descenders of the subtitle's last line
     dy = round(H / 2 + 6 - (top + bottom) / 2)
     if isinstance(name, list):
-        nl = lines(66, name_y + dy, name, size=name_size, lh=round(name_size * 0.94), weight=600, fill=p, ls=-3)
+        nl = lines(66, name_y + dy, name, size=name_size, lh=lh, weight=600, fill=p, ls=-3)
     else:
         nl = text(66, name_y + dy, name, size=name_size, weight=600, fill=p, ls=-3.5)
     b = [f"<defs>{grain(opacity=grain_opacity)}<clipPath id='c'><rect width='{W}' height='{H}' rx='28'/></clipPath></defs>",
