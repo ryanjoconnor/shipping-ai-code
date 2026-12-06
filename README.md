@@ -1,6 +1,6 @@
 <img src="assets/hero.svg" width="100%" alt="Shipping AI Code: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
 
-I've spent 15 years in software, most of it on the partnership side, and more recently directing and building product, including at Spotify. I'm not a formally trained engineer. But I've worked inside product and engineering teams long enough to know how the good ones run: what gets planned before anyone builds, how the work is tracked, who signs off, and what has to be true before anything ships.
+I've spent 15 years in software, most of it on the partnership side, and more recently overseeing product at Spotify and Superintelligent. To be clear, I am not a formally trained engineer, but I've worked inside product and engineering teams long enough to know how the good ones run.
 
 So when coding agents got good enough to write real software, I didn't start from scratch. I run them the way those teams run. Agents write nearly all of my code. The planning, the tracking and the checks around them are mine, and they're the answer to the fair question about everything on this GitHub: how do I know any of it works?
 
