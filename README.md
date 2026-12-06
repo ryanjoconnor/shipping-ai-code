@@ -4,13 +4,7 @@ The best part about coding tools is that anyone can write code. The worst part a
 
 This section outlines how I ship using agents as a non-engineer. 
 
-For starters, I'm leaning on 15 years of experience as an exec in software startups. learning as I go while making educational investments to understand the "why" behind agent decisions, so every new project gets better. Over time, these learnings turned into rules and principles, which are outlined here. 
-
-I found myself really unprepared when it came for My 15 years as an exec in early stage software, I've worked closely with my prod and engineering counterparts to know enough to get going. However, that head start ran out quickly, and Where I did have to go deeper was the engineering itself: how code is tested, reviewed and kept consistent, and the names engineers give each practice. There, AI teaches me, then I review what it taught me on my own, against engineering talks, the builders I follow and my own reading, before any of it becomes a rule. [Every principle on this page, by its proper name](docs/principles.md).
-
-So when coding agents got good enough to write real software, I didn't start from scratch. I run them the way those teams run. Agents write nearly all of my code. The planning, the tracking and the checks around them are mine, and they're the answer to the fair question about everything on this GitHub: how do I know any of it works?
-
-Before an agent writes a line, the work is planned, broken into pieces and put on a tracker, one line per piece. While it builds, every change traces back to its line. And nothing ships until something other than its builder has checked it.
+For starters, I'm leaning on 15 years of experience as an exec in software startups. That said, just because you work with engineers, doesnt make you one, so I've been leanring as I go to understand the "why" behind agent decisions. Over time, these learnings turned into rules and principles so every new project gets better. [You can find those principles here](docs/principles.md).
 
 
 
