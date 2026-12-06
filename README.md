@@ -1,12 +1,16 @@
 <img src="assets/hero.svg" width="100%" alt="Shipping AI Code: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
 
-I've spent 15 years in software, most of it on the partnership side, and more recently overseeing product at Spotify and Superintelligent. To be clear, I am not a formally trained engineer, but I've worked inside product and engineering teams long enough to know how the good ones run.
+The best part about coding tools is that anyone can write code. The worst part about coding tools is that anyone can write code. 
+
+This section is meant to give a sense of how I ship using agents, leaning on 15 years of experience as an exec in early stage software companies. That experience served as a great primer, but going deeper required making a real educational investment to understand the engineering itself. And while I do not claim to be an engineer, I've worked hard to understand the "why" behind agent decisions, so every new project gets better. A lot of these learnings are outlined here. 
+
+I found myself really unprepared when it came for My 15 years as an exec in early stage software, I've worked closely with my prod and engineering counterparts to know enough to get going. However, that head start ran out quickly, and Where I did have to go deeper was the engineering itself: how code is tested, reviewed and kept consistent, and the names engineers give each practice. There, AI teaches me, then I review what it taught me on my own, against engineering talks, the builders I follow and my own reading, before any of it becomes a rule. [Every principle on this page, by its proper name](docs/principles.md).
 
 So when coding agents got good enough to write real software, I didn't start from scratch. I run them the way those teams run. Agents write nearly all of my code. The planning, the tracking and the checks around them are mine, and they're the answer to the fair question about everything on this GitHub: how do I know any of it works?
 
 Before an agent writes a line, the work is planned, broken into pieces and put on a tracker, one line per piece. While it builds, every change traces back to its line. And nothing ships until something other than its builder has checked it.
 
-Where I did have to go deeper was the engineering itself: how code is tested, reviewed and kept consistent, and the names engineers give each practice. There, AI teaches me, then I review what it taught me on my own, against engineering talks, the builders I follow and my own reading, before any of it becomes a rule. [Every principle on this page, by its proper name](docs/principles.md).
+
 
 > **Published as a write-up.** The code behind this page is private, because it holds customer data. Every example here is described, never linked.
 
@@ -21,7 +25,7 @@ Agents are fast, literal and confident. Give one a vague goal and it will build 
 - **The brief.** Before an agent starts a piece, it gets the goal, the files it may touch, the limits, and what done looks like, which engineers call acceptance criteria. A bigger change starts as a written spec that I approve first.
 - **The proof.** The plan also says how each part will be proven before a person looks at it: which tests, which sign-ins, which test payments. Set up front, "done" can't be quietly redefined at the end.
 
-## Track every piece, line by line
+## Track features, phases and decisions
 
 The tracker is a shared sheet or page with one row for every piece of work. Here's one, simplified from the tracker for a training platform, where people sign in, a company buys seats for its team, and each person earns a certificate:
 
