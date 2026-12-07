@@ -6,13 +6,13 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 
 <br>
 
-## Overview
+## A Snapshot
 
 <img src="assets/line.svg" width="100%" alt="One piece of work, from a line on the tracker to the live site. Eight steps: 1 Plan, the goal and every decision, written down before any code. 2 Track, one row per piece, with a status anyone can read. 3 Brief, the goal, the limits and what done looks like. 4 Build, one agent owns it, with tests that try to break it. 5 Test, every check and test the change could break, picked by the system. 6 Review, a second AI from another company reads the code. 7 Click through, signed in as each kind of user, it does what the change lets them do. Steps 6 and 7 are marked not the builder. A hold, one of six serious problems, sends the change back to the builder. 8 Release, merged once every check passes, and its tracker row is marked done.">
 
-## Plan before anything is built
+## Plan, plan then plan some more
 
-Agents are fast, literal and confident. Give one a vague goal and it will build something, quickly, and it may not be what you needed. So the planning comes first, as it does on any good product team, and it's mine.
+Agents are great tools for brainstorming when you're blocked, or locking in on a very precise task, however, they rarely know the difference unless you are explicit. This is where spreadsheet trackers come in. It's a dead-simple way to translate you're agent planning sessions into precise, discrete tasks for building that you can monitor along the way. Below are the major components: 
 
 - **The plan.** What we're building, who it's for, and every decision with the reasoning behind it, kept in the same place as the code. An agent reads its section of the plan before it starts.
 - **The pieces.** The plan is broken into pieces small enough for one owner, and each piece becomes a row on the tracker.
