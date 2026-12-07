@@ -22,7 +22,7 @@ One row for every piece of work, small enough for one owner. Anything waiting on
 
 - **The status is the first word.** Needs Ryan, In progress, Built, Done or Not started. Built means it's live with something still to prove; Done means it's live and proven.
 - **Then at most two sentences**, in words someone who has never seen the code can read: what a person can do now, and what isn't proven yet. A cell that grows into a diary gets cut back the next time the row is written; the history is in the code's own record.
-- **The ID names its area**: SIGN for sign-in, PAY for payments, SEAT for seats, TEAM for a company's own pages, MSG for messages. One owner, an agent, builds each area.
+- **The ID names its area**: SIGN for sign-in, PAY for payments, SEAT for seats, TEAM for a company's own pages, MSG for messages. Each piece in an area has one owner, an agent.
 - **The level is set before work starts**, and it decides the checks: notes (wording only), small, shared (touches what other features use) or sensitive (near personal details or money). A sensitive piece adds tests that try to break it and a test payment.
 - **The owner updates its own row in the same sitting** it starts or finishes a piece. Every change to the product names its row in its description, `Tracker feature: Team dashboard (TEAM-003)`, and an automatic check fails any change that doesn't.
 
