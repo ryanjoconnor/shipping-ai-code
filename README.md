@@ -1,7 +1,5 @@
 <img src="assets/hero.svg" width="100%" alt="Shipping AI Code: planned before it's built, checked before it ships. Four stages, each with the rule that holds it. Plan: every decision written down first. Track: every change names its tracker row. Build: one owner per piece, start to finish. Check: nothing ships on its builder's word.">
 
-The best part about coding tools is that anyone can write code. The worst part about coding tools is that anyone can write code. 
-
 This section outlines how I ship using agents as a non-engineer. 
 
 For starters, I'm leaning on 15 years of experience as an exec in software startups. That said, just because you work with engineers, doesnt make you one, so I've been leanring as I go to understand the "why" behind agent decisions. Over time, these learnings turned into rules and principles so every new project gets better.
