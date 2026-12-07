@@ -1,6 +1,6 @@
 # An example tracker
 
-This one is simplified from the tracker for a training platform: people sign in, a company buys seats for its team, and each person earns a certificate when they finish. The pieces are real; the wording is cut down and the IDs are tidied for this page. The shape is the one my trackers use: what each tab holds, how a row is written, and who writes it. [Where the tracker fits](../README.md#track-every-piece-line-by-line).
+This one is simplified from the tracker for a training platform: people sign in, a company buys seats for its team, and each person earns a certificate when they finish. The pieces are real; the wording is cut down and the IDs are tidied for this page. The shape is the one my trackers use: what each tab holds, how a row is written, and who writes it. [Where the tracker fits](../README.md#track-features-phases-and-decisions).
 
 A tracker lives in a shared sheet or page, so anyone on the project can read it without opening the code. It has three tabs.
 

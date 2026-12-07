@@ -14,10 +14,10 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 
 Agents are great tools for brainstorming when you're blocked, or locking in on a very precise task, however, they rarely know the difference unless you are explicit. This is where spreadsheet trackers come in. It's a dead-simple way to translate you're agent planning sessions into precise, discrete tasks for building that you can monitor along the way. Below are the major components: 
 
-- **The plan.** What we're building, who it's for, and every decision with the reasoning behind it, kept in the same place as the code. An agent reads its section of the plan before it starts.
-- **The pieces.** The plan is broken into pieces small enough for one owner, and each piece becomes a row on the tracker.
-- **The brief.** Before an agent starts a piece, it gets the goal, the files it may touch, the limits, and what done looks like, which engineers call acceptance criteria. A bigger change starts as a written spec that I approve first.
-- **The proof.** The plan also says how each part will be proven before a person looks at it: which tests, which sign-ins, which test payments. Set up front, "done" can't be quietly redefined at the end.
+- **The plan.** What we're building, who it's for, and every decision with the reasoning behind it, kept in the same place as the code. One from the training platform below: anyone can sign up, but only paying opens a paid program. An agent reads its section of the plan before it starts.
+- **The pieces.** The plan splits into areas, like payments or sign-in, and each area into pieces small enough for one owner. Each piece is a row on the tracker: "Pay by card" is PAY-001.
+- **The brief.** Before an agent starts a piece, it gets the goal, the files it may touch, the limits, and what done looks like, which engineers call acceptance criteria. For "Move to a later cohort": the move is made in the app, and the sales records follow it. A bigger change starts as a written spec that I approve first.
+- **The proof.** The plan says how each piece will be proven before a person looks at it. "Pay by card" is done when a test card pays and the result is read back from the payment provider. Set up front, "done" can't be quietly redefined at the end.
 
 ## Track features, phases and decisions
 
