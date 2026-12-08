@@ -12,30 +12,21 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 
 ## Plan, plan then plan some more
 
-Agents are great tools for brainstorming when you're blocked, or locking in on a very precise task, however, they rarely know the difference unless you are explicit. This is where spreadsheet trackers come in. It's a dead-simple way to translate your agent planning sessions into precise, discrete tasks for building that you can monitor along the way. Below are the major components: 
-
-- **The plan.** What we're building, who it's for, and every decision with the reasoning behind it, kept in the same place as the code. One from the training platform below: anyone can sign up, but only paying opens a paid program. An agent reads its section of the plan before it starts.
-- **The pieces.** The plan splits into areas, like payments or sign-in, and each area into pieces small enough for one owner. Each piece is a row on the tracker: "Pay by card" is PAY-001.
-- **The brief.** Before an agent starts a piece, it gets the goal, the files it may touch, the limits, and what done looks like, which engineers call acceptance criteria. For "Move to a later cohort": the move is made in the app, and the sales records follow it. A bigger change starts as a written spec that I approve first.
-- **The proof.** The plan says how each piece will be proven before a person looks at it. "Pay by card" is done when a test card pays and the result is read back from the payment provider. Set up front, "done" can't be quietly redefined at the end.
-
-## Track features, phases and decisions
-
-The tracker is a shared sheet or page with one row for every piece of work. Here's one, simplified from the tracker for a training platform, where people sign in, a company buys seats for its team, and each person earns a certificate:
+Agents are great tools for brainstorming when you're blocked, or locking in on a very precise task, however, they rarely know the difference unless you are explicit. This is where spreadsheet trackers come in. It's a dead-simple way to translate your agent planning sessions into precise, discrete tasks for building that you can monitor along the way. Here's one, simplified from the tracker for [Superintelligent](https://besuper.ai)'s training platform, where executives and their teams learn to put AI and agents to work. People sign in, a company buys seats for its team, and each person earns a certificate when they finish:
 
 <img src="assets/tracker.svg" width="100%" alt="An example tracker, simplified from the one for a training platform. One row per piece, status first, in plain words. Columns: status, id, feature, level, where it stands. Needs Ryan, TEAM-006, who counts as at risk, shared: built on the team page, waiting on me: behind on the work, or never started. In progress, SEAT-004, move to a later cohort, shared: moves in the app, not proven yet: the sales records following the move. Built, TEAM-003, team dashboard, shared: live, an admin sees who has started and who hasn't, not proven yet for view-only admins. Done, PAY-001, pay by card, sensitive: live and proven with a test card. Done, SIGN-001, one sign-in for every program, sensitive: live and proven. Done, CERT-001, certificate on completion, small: live and proven. Not started, MSG-002, welcome emails, small: waits on my review of every automatic email. Tabs: Features, Decisions, Progress.">
 
-[The whole example, with its Decisions and Progress tabs, and how a row is written](docs/example-tracker.md).
+- **Features: one row per piece of work.** Each piece is small enough for one agent to own, and its row says in plain words what a person can do now and what isn't proven yet. "Team dashboard" is Built, not Done: it's live, but not yet proven for view-only admins. The level, set before work starts, decides how hard a piece is checked: "Pay by card" is sensitive, so it's done only when a test card pays and the payment provider confirms it.
+- **Decisions: every call I make, the day I make it.** "Anyone can sign up; paying is what opens a paid program." The full reasoning sits in the plan, next to the code, so the next agent builds on a decision instead of reopening it. An open question holds its piece: "Who counts as at risk" waits on me to say whether that means behind on the work, or never started.
+- **Progress: one note a day.** What went live, what's being built, what's waiting on me. Anyone on the project can see where things stand without asking, or opening the code. [Ad Shop](https://github.com/ryanjoconnor/ad-shop) runs on the same kind of tracker, from brief to launch.
 
-The tracker does two jobs.
+[The whole example, every tab, and how a row is written](docs/example-tracker.md).
 
-**It keeps people in the loop.** Each row starts with where it stands: not started, in progress, built, done, or waiting on me. Then it says, in plain words, what a person can do now and what isn't proven yet. Anything waiting on me is listed first. I can see what's done, what's moving and what's stuck without asking, and so can anyone else on the project, without opening the code. [Ad Shop](https://github.com/ryanjoconnor/ad-shop) runs on one: every piece of work from brief to launch is a row, with its stage and its next step.
-
-**It keeps agents accountable.** An agent that starts or finishes a piece updates its row in the same sitting. In my largest codebase, every change to the product names the row it delivers, or says plainly that none fits, and an automatic check fails it otherwise. Engineers call that traceability. When I decide something, it goes into the plan and onto the tracker the same day, so the next agent builds on the decision instead of reopening it. And because a plan can go stale quietly (one once fell two weeks behind the code it described), a scheduled check now compares them and files a to-do when they disagree.
+The tracker also keeps agents honest. Every change to the product names the row it delivers, or says plainly that none fits, and an automatic check fails it otherwise. Engineers call that traceability. And because a plan can go stale quietly (one once fell two weeks behind the code it described), a scheduled check compares them and files a to-do when they disagree.
 
 ## One owner for each piece
 
-A coordinator agent hands out the pieces. Each one gets a single owner: one agent session that takes it from its first line to its release, and is sent back to fix its own work rather than replaced. Pieces that don't touch the same files are built side by side. Pieces that overlap are built one after another. I can open any owner, watch it work and type into it at any point.
+A coordinator agent hands out the pieces. Each one gets a single owner: one agent session that takes it from its first line to its release, and is sent back to fix its own work rather than replaced. The owner starts with a brief: the goal, the files it may touch, and what done looks like, which engineers call acceptance criteria. A bigger change starts as a written spec that I approve first. Pieces that don't touch the same files are built side by side. Pieces that overlap are built one after another. I can open any owner, watch it work and type into it at any point.
 
 The agents bring me three kinds of decision and nothing else: a product decision that matters, a real security risk, or new spending. Everything else they decide and do, and every decision is written down where the next agent will read it.
 
