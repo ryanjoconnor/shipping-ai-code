@@ -8,6 +8,7 @@ Everything on [the main page](../README.md) applies an established engineering p
 |---|---|
 | **Design doc** (a spec) | What a bigger change will do and how, written down and approved before any code |
 | **Decision log** | Every decision is written down with its reasoning the day it's made, so nobody has to make it twice. Engineers keep architecture decisions this way as ADRs, architecture decision records |
+| **Data model first** (schema-first design) | What the system keeps and how it links is settled before any feature is built, so every feature builds on the same tables instead of its own copy |
 | **Work breakdown** | The project split into pieces small enough for one owner, one row each on the tracker |
 | **Acceptance criteria** | What done looks like for each piece, agreed before work starts, so it can't be redefined at the end |
 | **Single source of truth** | Each kind of fact has one home: the reasoning in the plan, the status on the tracker. Everything else points to it |
