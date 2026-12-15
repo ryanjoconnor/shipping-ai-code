@@ -16,6 +16,8 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 
 It's not just enough to know what features you want to build, you have to know how the pieces are going to relate to each other. Agents love to rebuild code in multiple places, which means the same fact in several tables. This gets you off the ground fast, but you will pay for it mightily down the road when you want to make a change and your app starts breaking for no reason.
 
+<img src="assets/database.svg" width="100%" alt="Every fact gets one home. Everything else points to it. An example, simplified from a training platform. Left, built feature by feature: three tables, Team dashboard, Certificates and Cohort moves, each keeping its own copy of a person's name and email, so a changed email leaves three answers. Right, data model first: People holds name and email, Companies a name, Programs a name and length. Seats points to a person, a company and a cohort. Cohorts points to a program. Certificates points to a seat. Change an email once, in People, and every feature shows the new one.">
+
 <br>
 
 ## Leverage trackers and Github actions for deterministic work

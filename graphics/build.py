@@ -250,7 +250,134 @@ def tracker(theme):
                     "that doesn't. The owner updates its row in the same sitting.")
 
 
+def database(theme):
+    """Data model first: the same facts kept feature by feature (copies) and planned first (one home, linked).
+
+    Six generic tables, simplified from the training platform the tracker comes from: nothing like its real
+    schema, only the idea."""
+    t = THEMES[theme]
+    W, H = 1200, 950
+    panel = PAPER if theme == "light" else "#161616"
+    node = t["panel"] if theme == "light" else "#222221"
+    ink = t["ink"]
+    b = [f"<rect width='{W}' height='{H}' rx='24' fill='{panel}'/>",
+         f"<rect x='.5' y='.5' width='{W-1}' height='{H-1}' rx='24' fill='none' stroke='{ink}' stroke-opacity='.08'/>"]
+    b.append(text(64, 76, "AN EXAMPLE", size=15, weight=700, fill=RED, ls=2.4))
+    b.append(text(62, 128, "Every fact gets one home. Everything else points to it.", size=38, weight=600, fill=ink, ls=-1))
+    b.append(text(64, 166, "Simplified from a training platform: people, the companies that buy their seats, and the programs they finish.",
+                  size=17, weight=500, fill=t["muted"]))
+
+    HEAD, ROW = 42, 30
+
+    def box(x, y, w, name, fields, *, copies=(), links=()):
+        """A table: its name on a header strip, then one row per field. Copies are tinted red;
+        a field that points to another table is marked with a dot on the box's edge."""
+        h = HEAD + ROW * len(fields) + 10
+        r = 12
+        out = [f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='{r}' fill='{node}' stroke='{ink}' stroke-opacity='.14'/>",
+               f"<path d='M{x} {y + HEAD} V{y + r} Q{x} {y} {x + r} {y} H{x + w - r} Q{x + w} {y} {x + w} {y + r} V{y + HEAD} Z' "
+               f"fill='{ink}' fill-opacity='.06'/>",
+               f"<line x1='{x}' y1='{y + HEAD}' x2='{x + w}' y2='{y + HEAD}' stroke='{ink}' stroke-opacity='.10'/>",
+               text(x + 18, y + 28, name, size=18, weight=700, fill=ink, ls=-.2)]
+        for i, f in enumerate(fields):
+            top = y + HEAD + 5 + i * ROW
+            if f in copies:
+                out.append(f"<rect x='{x + 8}' y='{top + 2}' width='{w - 16}' height='{ROW - 4}' rx='6' fill='{RED}' fill-opacity='.12'/>")
+                out.append(text(x + w - 20, top + 20, "COPY", size=11.5, weight=700, fill=RED, ls=1.4, anchor="end"))
+            out.append(text(x + 18, top + 20, f, size=15.5, weight=600 if f in links else 500,
+                            fill=t["soft"] if f in links else ink))
+        return "\n".join(out), h
+
+    def row_mid(y, i):
+        return y + HEAD + 5 + i * ROW + ROW / 2
+
+    # Left: each feature keeps its own copy
+    lx, lw = 64, 360
+    b.append(text(lx, 236, "BUILT FEATURE BY FEATURE", size=13.5, weight=700, fill=RED, ls=2.2))
+    b.append(text(lx, 264, "Each feature keeps its own copy.", size=17, weight=500, fill=t["soft"]))
+    left = [("Team dashboard", ["person's name", "person's email", "company name"]),
+            ("Certificates", ["person's name", "person's email", "program name"]),
+            ("Cohort moves", ["person's name", "person's email", "cohort start"])]
+    y = 296
+    for name, fields in left:
+        m, h = box(lx, y, lw, name, fields, copies=("person's name", "person's email"))
+        b.append(m)
+        y += h + 22
+    b.append(lines(lx, 812, ["Someone changes their email. Now there are", "three answers, and nobody knows which is right."],
+                   size=16, lh=24, weight=500, fill=t["muted"]))
+
+    b.append(f"<line x1='464' y1='220' x2='464' y2='836' stroke='{ink}' stroke-opacity='.10'/>")
+
+    # Right: planned first, one home per fact, linked
+    A, B, C, cw = 504, 732, 960, 176
+    b.append(text(A, 236, "DATA MODEL FIRST", size=13.5, weight=700, fill=ink, ls=2.2))
+    b.append(text(A, 264, "Each fact is written once. The rest point to it.", size=17, weight=500, fill=t["soft"]))
+    tables = {
+        "People": (A, 296, ["name", "email"], ()),
+        "Companies": (A, 524, ["name"], ()),
+        "Seats": (B, 368, ["person", "company", "cohort"], ("person", "company", "cohort")),
+        "Certificates": (B, 600, ["seat", "issued on"], ("seat",)),
+        "Cohorts": (C, 296, ["program", "start date"], ("program",)),
+        "Programs": (C, 524, ["name", "length"], ()),
+    }
+    geo = {}
+    boxes = []
+    for name, (x, y, fields, links) in tables.items():
+        m, h = box(x, y, cw, name, fields, links=links)
+        boxes.append(m)
+        geo[name] = (x, y, h)
+    ln = ink
+    dots = []  # drawn after the boxes, so each sits on the edge it leaves from
+
+    def link(d, end, direction, start):
+        sx, sy = start
+        ex, ey = end
+        pts = {"l": f"{ex},{ey} {ex+9},{ey-6} {ex+9},{ey+6}", "r": f"{ex},{ey} {ex-9},{ey-6} {ex-9},{ey+6}",
+               "d": f"{ex},{ey} {ex-6},{ey-9} {ex+6},{ey-9}", "u": f"{ex},{ey} {ex-6},{ey+9} {ex+6},{ey+9}"}[direction]
+        dots.append(f"<circle cx='{sx}' cy='{sy}' r='4.5' fill='{ln}'/>")
+        return (f"<path d='{d}' fill='none' stroke='{ln}' stroke-opacity='.38' stroke-width='2'/>"
+                f"<polygon points='{pts}' fill='{ln}' fill-opacity='.6'/>")
+
+    sx, sy, _ = geo["Seats"]
+    px, py, ph = geo["People"]
+    cox, coy, coh = geo["Companies"]
+    chx, chy, chh = geo["Cohorts"]
+    prx, pry, _ = geo["Programs"]
+    cex, cey, _ = geo["Certificates"]
+    _, _, sh = geo["Seats"]
+    pr, cr, kr = row_mid(sy, 0), row_mid(sy, 1), row_mid(sy, 2)
+    pe, ce, ke = py + ph / 2, coy + coh / 2, chy + chh / 2
+    e1 = A + cw
+    b.append(link(f"M{sx} {pr} C{sx - 26} {pr} {e1 + 26} {pe} {e1 + 2} {pe}", (e1, pe), "l", (sx, pr)))
+    b.append(link(f"M{sx} {cr} C{sx - 26} {cr} {e1 + 26} {ce} {e1 + 2} {ce}", (e1, ce), "l", (sx, cr)))
+    s2 = B + cw
+    b.append(link(f"M{s2} {kr} C{s2 + 26} {kr} {C - 26} {ke} {C - 2} {ke}", (C, ke), "r", (s2, kr)))
+    mx = C + cw / 2
+    b.append(link(f"M{mx} {chy + chh} V{pry - 2}", (mx, pry), "d", (mx, chy + chh)))
+    bx = B + cw / 2
+    b.append(link(f"M{bx} {cey} V{sy + sh + 2}", (bx, sy + sh), "u", (bx, cey)))
+    b.extend(boxes)
+    b.extend(dots)
+    b.append(lines(A, 812, ["Change an email once, in People, and every", "feature shows the new one."],
+                   size=16, lh=24, weight=500, fill=t["muted"]))
+
+    b.append(f"<line x1='64' y1='862' x2='{W - 64}' y2='862' stroke='{ink}' stroke-opacity='.08'/>")
+    b.append(lines(64, 898, ["The tables and their links are settled before any feature is built. Then the team dashboard reads",
+                             "Seats and People, and a certificate reads its seat. No feature keeps a copy of its own."],
+                   size=16, lh=24, weight=500, fill=t["muted"]))
+    return svg(W, H, "\n".join(b),
+               title="Every fact gets one home. Everything else points to it.",
+               desc="An example, simplified from a training platform. Left, built feature by feature: three tables, "
+                    "Team dashboard, Certificates and Cohort moves, each keeping its own copy of a person's name and email. "
+                    "Someone changes their email and there are three answers. Right, data model first: People holds name "
+                    "and email, Companies holds a name, Programs holds a name and length. Seats points to a person, a "
+                    "company and a cohort; Cohorts points to a program and holds a start date; Certificates points to a "
+                    "seat and holds the date issued. Change an email once, in People, and every feature shows the new one. "
+                    "The tables and their links are settled before any feature is built.")
+
+
 if __name__ == "__main__":
+    write_themed(f"{OUT}/database.svg", database)
     write(f"{OUT}/hero.svg", hero())
     write_themed(f"{OUT}/line.svg", line)
     write_themed(f"{OUT}/tracker.svg", tracker)
