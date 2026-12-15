@@ -17,7 +17,7 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 It's not just enough to know what features you want to build, you have to know how the pieces are going to relate to each other. Agents love to rebuild code in multiple places, which means the same fact in several tables. This gets you off the ground fast, but you will pay for it mightily down the road when you want to make a change and your app starts breaking for no reason. 
 
 
-## Use trackers
+## Leverage trackers
 
 Agents are great tools for brainstorming when you're blocked, or locking in on a very precise task. However, they rarely know the difference unless you are explicit. This is where spreadsheet trackers come in. It's a dead-simple way to translate your agent planning sessions into precise, discrete tasks for building that you can monitor along the way. Here's a simplified tracker for [Superintelligent](https://besuper.ai)'s training platform:
 
@@ -25,7 +25,6 @@ Agents are great tools for brainstorming when you're blocked, or locking in on a
 
 
 - **Decisions: every call I make, the day I make it.** "Anyone can sign up; paying is what opens a paid program." The full reasoning sits in the plan, next to the code, so the next agent builds on a decision instead of reopening it. An open question holds its piece: "Who counts as at risk" waits on me to say whether that means behind on the work, or never started.
-- **The database comes first.** Before any feature is built, the plan settles what the system keeps and how it links: a company has a team, a team has seats, a seat belongs to one person in one cohort. Engineers call this the data model. The database pieces are the first rows on the tracker, and every row says what it depends on, so no feature is built on a table that isn't settled. I learned this one the hard way. My marketing system grew one tool at a time, and each tool kept its own copy of the same records. A single ad went by a different name in every tool, agents kept the copies in step by hand, and whenever one copy missed an update, something broke. I had it rebuilt on one shared database, and now every new tool starts with its tables, agreed before anyone designs a screen.
 
 [The whole example, every tab, and how a row is written](docs/example-tracker.md). [Ad Shop](https://github.com/ryanjoconnor/ad-shop) runs on the same kind of tracker, from brief to launch.
 
