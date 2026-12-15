@@ -58,4 +58,4 @@ Code is a perishable item: if you do not maintain it, it will break down. Here a
 Shipping as a non-engineer is possible, but it is a process of trial and error. Failure is part of the process, and if recorded well, can turn into a massive time saver for your next project. Good luck to anybody who's read this far. If any of this resonates, feel free to borrow liberally from it, and drop me a line to let me know if I can ever be helpful.
 
 Cheers,
-- Ry
+Ryan
