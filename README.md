@@ -49,3 +49,9 @@ Code is a perishable item - if you do not maintain it, it will breakdown. Here a
 - **Every bug is an issue, and the fix names it.** So every bug can be traced to the change that fixed it. In my largest codebase, four in five bugs filed are closed, three in four within a day of being filed.
 - **Bugs don't block the builders.** A coordinator sorts each bug: fix now, minor, or parked until before launch. Separate agents fix them in batches, so the agents building features never stop for them.
 - **Security fixes stay fixed.** Full security reviews, run by agents, with every finding re-checked in the code before it was reported. Every serious finding was fixed, and the fixes became regression guards: rules checked on every change, so a fixed problem can't quietly come back. Every night, a test tries to reach one customer's data while signed in as another.
+
+<br>
+
+## The bottom line
+
+Agents will build anything you ask, faster than you can review it, and swear it works. That speed only pays off if the plan comes first, every piece is tracked, and nothing ships on the builder's word. The principles behind all of this are [here](docs/principles.md). Take what's useful.
