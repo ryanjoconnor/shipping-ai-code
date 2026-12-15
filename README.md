@@ -24,12 +24,7 @@ Agents are great tools for brainstorming when you're blocked, or locking in on a
 
 <img src="assets/tracker.svg" width="100%" alt="An example tracker, simplified from the one for a training platform. One row per piece, status first, in plain words. Columns: status, id, feature, level, where it stands. Needs Ryan, TEAM-006, who counts as at risk, shared: built on the team page, waiting on me: behind on the work, or never started. In progress, SEAT-004, move to a later cohort, shared: moves in the app, not proven yet: the sales records following the move. Built, TEAM-003, team dashboard, shared: live, an admin sees who has started and who hasn't, not proven yet for view-only admins. Done, PAY-001, pay by card, sensitive: live and proven with a test card. Done, SIGN-001, one sign-in for every program, sensitive: live and proven. Done, CERT-001, certificate on completion, small: live and proven. Not started, MSG-002, welcome emails, small: waits on my review of every automatic email. Tabs: Features, Decisions, Progress.">
 
-
-## One owner for each piece
-
-A coordinator agent hands out the pieces. Each one gets a single owner: one agent session that takes it from its first line to its release, and is sent back to fix its own work rather than replaced. The owner starts with a brief: the goal, the files it may touch, and what done looks like (aka acceptance criteria). A bigger change starts as a written spec that I approve first. Pieces that don't touch the same files are built side by side. Pieces that overlap are built one after another. I can open any owner, watch it work and type into it at any point.
-
-The agents bring me three kinds of decision and nothing else: a product decision that matters, a real security risk, or new spending. Everything else they decide and do, and every decision is written down where the next agent will read it.
+<br>
 
 ## Coding agents are liars
 
