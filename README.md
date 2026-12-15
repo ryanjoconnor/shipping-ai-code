@@ -26,9 +26,9 @@ Agents are great tools for brainstorming when you're blocked, or locking in on a
 
 <br>
 
-## Coding agents are liars
+## Remember: coding agents are liars
 
-AI-written code fails in a handful of predictable ways (which is good news):
+You're ultimately a customer of whatever LLM you pay for, so remember that when the model gives you an answer. This gets particularly frustrating when it comes to building with agents, because they will deliver confident answers without showing the proof. The good news is AI-written code fails in a handful of predictable ways. Below are a few examples and how I solve for each:
 
 | How AI code fails | What it looks like | My solution |
 |---|---|---|
@@ -41,19 +41,9 @@ AI-written code fails in a handful of predictable ways (which is good news):
 How hard a change is checked depends on what a mistake could cost. Engineers call it risk-based testing. Before work starts, each piece is given a level, from a wording change up to sensitive, and the level decides the checks. A sensitive change, anything near personal details or money, adds adversarial tests and a sandbox payment.
 
 ## After it ships
+Code is a perishable item - if you do not maintain it, it will breakdown. Here are a few ways I use agents, software and Github actions to make sure the systems they run on stay healthy:
 
 - **Errors are filed, not just logged.** Once people are using it, an error tracker turns each day's new errors on the live site into issues that an agent looks at. It may propose a fix for a cosmetic problem; anything touching money, sign-in or personal data comes to me.
 - **Every bug is an issue, and the fix names it.** So every bug can be traced to the change that fixed it. In my largest codebase, four in five bugs filed are closed, three in four within a day of being filed.
 - **Bugs don't block the builders.** A coordinator sorts each bug: fix now, minor, or parked until before launch. Separate agents fix them in batches, so the agents building features never stop for them.
 - **Security fixes stay fixed.** Full security reviews, run by agents, with every finding re-checked in the code before it was reported. Every serious finding was fixed, and the fixes became regression guards: rules checked on every change, so a fixed problem can't quietly come back. Every night, a test tries to reach one customer's data while signed in as another.
-
-[Every principle behind this page, by its proper name](docs/principles.md).
-
-## What carries over
-
-- **Plan before code.** An agent with a clear brief and written acceptance criteria builds the right thing. An agent with a vague goal builds something.
-- **The tracker is the contract.** Every change traces to a line, and every line says plainly what's proven and what isn't.
-- **The builder never grades its own work.** A second model reads the code, and a second run uses the product the way a person would.
-- **Stop for the serious few, file the rest.** A short, written list of what can stop a release keeps review from becoming a negotiation.
-- **A rule that matters is code.** A lint rule, a required check, a test. A reminder in a document is where a rule goes to be forgotten.
-- **Measure the process too.** The system that checks the work can grow until it is the work.
