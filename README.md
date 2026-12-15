@@ -10,7 +10,7 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 
 <img src="assets/line.svg" width="100%" alt="One piece of work, from a line on the tracker to the live site. Eight steps: 1 Plan, the goal and every decision, written down before any code. 2 Track, one row per piece, with a status anyone can read. 3 Brief, the goal, the limits and what done looks like. 4 Build, one agent owns it, with tests that try to break it. 5 Test, every check and test the change could break, picked by the system. 6 Review, a second AI from another company reads the code. 7 Click through, signed in as each kind of user, it does what the change lets them do. Steps 6 and 7 are marked not the builder. A hold, one of six serious problems, sends the change back to the builder. 8 Release, merged once every check passes, and its tracker row is marked done.">
 
-
+<br>
 ## Plan the database first, then outlines the features
 
 It's not just enough to know what features you want to build, you have to know how the pieces are going to relate to each other. Agents love to rebuild code in multiple places, which means the same fact in several tables. This gets you off the ground fast, but you will pay for it mightily down the road when you want to make a change and your app starts breaking for no reason. 
