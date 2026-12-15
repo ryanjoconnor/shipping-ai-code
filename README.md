@@ -2,7 +2,7 @@
 
 This section outlines how I ship using agents as a non-engineer. 
 
-For starters, I'm leaning on 15 years of experience as an exec in software startups. That said, just because you work with engineers, doesn't make you one, so I've been learning as I go to understand the "why" behind agent decisions (often to great frustration). Over time, these learnings turned into rules and principles so every new project gets better. These principles are outlined [here](docs/principles.md).
+For starters, I'm leaning on 15 years of experience as an exec in software startups. That said, just because you work with engineers, doesn't make you one, so I've been learning as I go to understand the "why" behind agent decisions (often to great frustration). Over time, these learnings turned into rules and principles so every new project gets better. These principles are outlined [here](docs/principles.md) and can be used by anyone who finds them useful.
 
 <br>
 
