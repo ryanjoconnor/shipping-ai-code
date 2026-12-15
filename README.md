@@ -15,7 +15,7 @@ For starters, I'm leaning on 15 years of experience as an exec in software start
 ## Plan the database first, then outlines the features
 
 It's not just enough to know what features you want to build, you have to know how the pieces are going to relate to each other. Agents love to rebuild code in multiple places, which means the same fact in several tables. This gets you off the ground fast, but you will pay for it mightily down the road when you want to make a change and your app starts breaking for no reason. 
-
+</br>
 
 ## Leverage trackers and Github actions for deterministic work
 
